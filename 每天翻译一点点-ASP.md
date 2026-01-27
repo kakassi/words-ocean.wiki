@@ -1,10 +1,114 @@
-1 什么是asp
+# 1 什么是asp
+  AnimeShadingPlus
+
+[AnimeShadingPlus-Anime-Toon-Shader](https://github.com/EricHu33/AnimeShadingPlus-Anime-Toon-Shader)
+
+# 2 Installation Instructions and Prerequisites
+
+## 2.1  Installation Steps Summary:
+
+````
+2.2.1 Verify Unity Editor Version Compatibility: 
+     
+      Ensure you are using a version of the Unity Editor that is compatible with Anime Shading Plus.
+   
+     确保版本兼容性   
+
+2.2.2 Install Universal Render Pipeline (URP): 
+      Use either the Package Manager or the Unity Hub to install URP into your current project.
+      urp 安装
+      无论是通过包管理器 还是通过 unity hub 把 URP给安装上
+
+2.2.3  Import Anime Shading Plus Plugin: 
+       Import the Anime Shading Plus plugin into your current project.
+       emmm 目前我是直接导入的package
+
+2.2.4 Configure Graphics Settings: 
+       In the Graphics settings, make sure that the currently selected Render Pipeline Asset is the one provided within Anime Shading Plus Or you can manually add the required Renderer Features(see section 4 ) to the Universal Renderer Data asset currently used by your project.
+        emmmm
+
+
+2.2.5 Verify Quality Settings: 
+      Ensure that the Render Pipeline Asset specified in the Quality settings on all quality level are the same asset in the previous step.
+
+
+2.2.6 Test Demo Scene: 
+         Open the demo scene and verify that everything displays correctly, including post -processing effects such as outlines. 
+
+        (Note: The demo scene requires importing Text Mesh Pro.)
+
+2.2.7 
+Install Collections Package: Using the Package Manager, install version 1.5.1 or higher of the com.unity.collections package.
+💡 The following section of this page explain the detail info about each steps.
+
+
+
+````
+
+
+
+## 2.2 Configure URP Asset for ASP(Anime Shading +)
+
+配置urp asset
+
+这里其实具体有很多东西 
+
+我这里不能完全展开 稍微留一点 之后再细看
+````
+Depth Texture（深度纹理）
+
+主要存储 每个像素到摄像机的距离。
+
+必须开启的情况：
+
+SSAO（屏幕空间环境光遮蔽）
+
+轮廓描边（基于深度的描边）
+
+景深（Depth of Field）
+
+屏幕空间阴影/投影
+
+原因：这些特效都需要知道物体前后关系或者深度信息，Shader 才能判断光照遮挡或者边缘位置。
+
+==========
+
+
+Opaque Texture（不透明纹理）
+
+存储当前 Camera 渲染的 所有不透明物体颜色。
+
+必须开启的情况：
+
+模糊（如屏幕模糊、Motion Blur）
+
+基于场景颜色的边缘描边（color-based outline）
+
+后期透明材质效果（玻璃/半透明采样背景）
+
+原因：这些效果需要采样已经渲染好的像素颜色，如果没有 Opaque Texture，Shader 就拿不到场景颜色信息。
+
+=========================
+Depth Texture 和 Opaque Texture 都是额外生成的渲染目标（Render Target），会增加 GPU 内存和性能消耗。
+
+如果只做一些简单 Shader 或者物体渲染，不一定要开启。
+
+一般做 2D 卡通、非屏幕空间后处理 的情况可以不开。
+
+
+====
+
+需要基于深度的特效 → 开 Depth Texture；需要采样已经渲染颜色的特效 → 开 Opaque Texture。
+
+````
+
+
+## 2.3 Quality Level and URP Asset (Universal Renderpipeline Asset)
 
 
 
 
-
-
+3 
 
 ````
 https://github.com/EricHu33/AnimeShadingPlus-Anime-Toon-Shader/blob/main/Anime%20Shading%20Plus(%2B)%20User%20Manual%20e9875988ae1e41caa5198370d9cc963d/Setup%20ASP%20Character%20Panel%200c922c2343194cebb63e8c9fdf49abd1.md
