@@ -1,20 +1,22 @@
-1 Transform 
+**1 Transform **
 
 
-2 Gizmos menu
+**2 Gizmos menu**
 
 
-3 The Inspector window
-
-
-
+**3 The Inspector window**
 
 
 
 
 
 
-1 file:///C:/Program%20Files/Unity/Hub/Editor/2022.3.62f3c1/Editor/Data/Documentation/en/Manual/class-Transform.html
+
+
+
+# 1 Transform
+
+file:///C:/Program%20Files/Unity/Hub/Editor/2022.3.62f3c1/Editor/Data/Documentation/en/Manual/class-Transform.html
 ````
 The Transform stores a GameObject’s Position, Rotation, Scale and parenting state. 
 
@@ -504,5 +506,5 @@ scaling the parent Transform to (0,0,0)
 
 ````
 
-2 Gizmos menu
+# 2 Gizmos menu
 
