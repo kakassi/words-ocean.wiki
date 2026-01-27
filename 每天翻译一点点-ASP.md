@@ -105,6 +105,162 @@ Depth Texture 和 Opaque Texture 都是额外生成的渲染目标（Render Targ
 
 ## 2.3 Quality Level and URP Asset (Universal Renderpipeline Asset)
 
+````
+
+Quality Setting
+
+The same project can have different Quality Levels configured with their own corresponding URP assets. 
+
+If you create a URP project directly from the URP category in the Unity Hub, there will already be 4-6 different URP assets built-in. 
+
+Often, users find that the shader effect is missing after building the executable, turns out the quality of the build target itself uses a different URP asset than the one used in the Editor.
+
+同一个项目可以配置多个 Quality Level（画质等级），每个等级可以对应不同的 URP Asset。
+
+Unity 支持低、中、高、极致等多种画质模式，每种模式可以使用不同的渲染管线设置。
+
+也就是说，低画质模式可以用一个 URP Asset，高画质模式可以用另一个 URP Asset。
+
+
+如果你直接在 Unity Hub 的 URP 分类下创建项目，Unity 会内置 4 到 6 个不同的 URP Asset。
+
+这些 Asset 分别对应不同的画质等级（比如 Low/Medium/High/Ultra）。
+
+很多用户会发现，打包后的程序里某些 Shader 效果消失，原因是：
+
+打包时使用的 Build Target 的画质等级 指向的 URP Asset 与编辑器里正在使用的 URP Asset 不同。
+
+换句话说，你在 Editor 里看到的效果可能是 High URP Asset，而打包出来的游戏可能用的是 Low URP Asset，所以效果就不一样。
+
+
+Unity 的 URP 项目可能有多个 URP Asset，每个画质等级可以对应不同的 Asset。
+
+打包前一定要确认 Build Settings → Quality 使用的 URP Asset 和你在编辑器里调试的一致，否则 Shader 特效可能失效。
+
+[我们现在看看 我们项目的quality setting 是怎么做的]
+
+在 Unity 顶部菜单栏选择：
+Edit → Project Settings → Quality
+
+这会打开 Project Settings 面板，直接定位到 Quality 分类。
+
+这里需要做一些进一步的说明
+
+Graphics Settings 里的 Render Pipeline Asset
+菜单位置：Edit → Project Settings → Graphics
+作用：这是全局的默认 Render Pipeline Asset，主要在 Editor 里 被使用，或者当 Quality Settings / URP Asset 没有单独设置时 才会生效。
+
+换句话说，它可以看作是 编辑器调试和缺省设置。
+ 
+Quality Settings 里的 URP Asset
+
+每个 Quality Level 可以单独指定 Render Pipeline Asset。
+
+作用：打包（Build）时，Unity 会按照你选择的 Quality Level 来应用对应的 URP Asset。
+
+如果你在 Build 时选择的 Quality Level 对应的 URP Asset 是 None：
+
+URP 相关的特效（如 Shader Graph Shader、URP Renderer Features、Post Processing 等）不会生效。
+
+系统会退回到 内置渲染管线（Built-in RP） 的默认行为，这就是为什么有些 Shader 或效果打包后不显示。
+ 
+总结关系
+Graphics Settings → Scriptable Render Pipeline Asset 
+         | 默认全局 RP | 编辑器和缺省渲染，如果 Quality Setting 没覆盖
+
+Quality Settings → Render Pipeline Asset 
+         | 针对画质等级的 RP | Build 时真正决定使用哪个 URP Asset
+
+打包前一定要检查 Quality Settings → Build Target → Render Pipeline Asset 是否正确，否则 URP 特效丢失。
+
+Graphics Settings 可以当作 Editor 预览用，但不要依赖它控制 Build。
+````
+====
+````
+继续扩展
+
+Quality Level 的 Default 与 Platform
+
+在 Edit → Project Settings → Quality 里，你会看到一个 表格：
+
+横向是你的 Quality Levels（Ultra, High, Medium, Low…）
+
+纵向是 平台（Standalone, Android, iOS, WebGL…）
+
+每个平台都可以单独设置 默认勾选的 Quality Level，这个就是 Build / Play 默认用的画质。
+
+所以：
+
+Standalone 默认可能是 High
+
+Android 默认可能是 Medium
+这意味着，当你打包时，如果没有指定其他画质，Unity 会用这个默认选中的 Quality Level。
+````
+
+打包时能不能指定画质？
+````
+Unity 编辑器打包：默认是使用 平台对应的 Default Quality Level。
+
+在运行时可以改变画质：
+
+通过 QualitySettings.SetQualityLevel(index, applyExpensiveChanges)
+例如：
+
+QualitySettings.SetQualityLevel(3, true); // 切换到第四个画质等级
+
+
+这样就能在游戏启动后或者运行中动态切换 Quality Level。
+
+打包时本身不指定画质，只是打包了所有 Quality Level 的配置，运行时才选择用哪个。
+
+````
+
+
+Quality Settings 的勾选（平台列）
+````
+在 Edit → Project Settings → Quality 表格里，每个平台列（Standalone、Android、iOS 等）上有一个 打勾：
+
+绿色勾（Default）
+
+这是该平台运行时默认选用的 Quality Level。
+
+当你 打包后运行 游戏，如果不手动切换画质，就会使用这个默认勾的画质。
+
+普通勾（可选勾选）
+
+Unity 会把勾选的 Quality Level 的配置包含在 Build 中。
+
+也就是说，打勾意味着在打包时这个 Quality Level 的资源/设置会被带进最终可执行文件。
+
+去掉勾
+
+这个 Quality Level 的配置 不会被包含在 Build 中，也就是说运行时无法切换到这个画质，否则游戏会报错或回退到默认画质。
+
+
+如果去掉 Default 勾（绿色勾）
+
+该平台没有默认画质了
+
+Unity 打包时仍然会包含勾选的 Quality Level（即使不是默认），但运行时如果不手动切换，游戏可能使用第一个勾选的 Quality Level，或者回退到 Editor 时的当前画质。
+
+简单说：Default 只是运行时启动选择哪一个画质，不影响 Build 是否包含该画质。
+
+ 
+
+勾选（✓） → 这个 Quality Level 会被包含在打包文件里，运行时可以切换到它。
+
+绿色勾（Default） → 这个是启动时默认使用的画质，不影响是否打包。
+
+去掉勾 → 不会打包，也无法在运行时切换到它。
+
+去掉 Default 但保留勾 → 打包时仍然包含，可以在运行时手动切换，但启动时不会默认用它。
+ 
+
+勾选决定是否打包，Default 决定启动时默认使用哪一个画质。
+ 
+
+````
+
 
 
 
