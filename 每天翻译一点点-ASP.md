@@ -111,9 +111,13 @@ Quality Setting
 
 The same project can have different Quality Levels configured with their own corresponding URP assets. 
 
-If you create a URP project directly from the URP category in the Unity Hub, there will already be 4-6 different URP assets built-in. 
+If you create a URP project directly from the URP category in the Unity Hub, 
 
-Often, users find that the shader effect is missing after building the executable, turns out the quality of the build target itself uses a different URP asset than the one used in the Editor.
+there will already be 4-6 different URP assets built-in. 
+
+Often, users find that the shader effect is missing after building the executable, 
+
+turns out the quality of the build target itself uses a different URP asset than the one used in the Editor.
 
 同一个项目可以配置多个 Quality Level（画质等级），每个等级可以对应不同的 URP Asset。
 
@@ -137,15 +141,23 @@ Unity 的 URP 项目可能有多个 URP Asset，每个画质等级可以对应�
 
 打包前一定要确认 Build Settings → Quality 使用的 URP Asset 和你在编辑器里调试的一致，否则 Shader 特效可能失效。
 
+````
+
+
+
 [我们现在看看 我们项目的quality setting 是怎么做的]
+
+````
 
 在 Unity 顶部菜单栏选择：
 Edit → Project Settings → Quality
 
 这会打开 Project Settings 面板，直接定位到 Quality 分类。
 
-这里需要做一些进一步的说明
+````
 
+这里需要做一些进一步的说明
+````
 Graphics Settings 里的 Render Pipeline Asset
 菜单位置：Edit → Project Settings → Graphics
 作用：这是全局的默认 Render Pipeline Asset，主要在 Editor 里 被使用，或者当 Quality Settings / URP Asset 没有单独设置时 才会生效。
@@ -261,8 +273,46 @@ Unity 打包时仍然会包含勾选的 Quality Level（即使不是默认），
 
 ````
 
+### 2.4. Add ASP renderer features to the current Universal Renderer Data
+
+2) 通用渲染器数据（Universal Renderer Data）
+
+urp data
+
+URP 资源（URP Asset）会指向一个 Universal Renderer Data 【 在 urp asset 里设置了对应的data】
+
+这个渲染器数据包含了当前渲染管线中各种 渲染通道（Render Passes） 的设置，例如：
+
+前向渲染（Forward Rendering）或延迟渲染（Deferred Rendering）
+
+URP 中的自定义后处理通道（Custom Post Processing Passes）
+
+ASP 插件附带的一些额外 Renderer Features（渲染器功能/特性）也需要在这个渲染器数据中进行配置。
+
+ASP 总共需要 3 个基础的 Renderer Features。请确保在渲染器数据中 添加并启用 这些渲染器功能。
+
+ASP Material Pass 材质渲染通道
+ASP ShadowMap 阴影贴图通道
+ASP Depth-Offset Shadow 深度偏移阴影通道
+
+The following renderer features included in ASP plugin are optional. 
+
+If you need the corresponding functionality, add and enable them to the current renderer data:
+
+ASP 插件还包含一些可选的 Renderer Features，如果你需要相应功能，也可以添加并启用它们：
+
+ASP ToneMapping - After adding, you can add the Tonemapping effect specially designed for cartoon rendering characters in the camera volume.
+ASP Sreen Space Outline - After adding, you can add the screen space outline in ASP to the camera volume.
+ASP Mesh Outline - After adding, you can use mesh-based outlines.
+
+ASP ToneMapping：添加后，可在摄像机 Volume 中使用专为卡通风格角色设计的色调映射效果。
+
+ASP Screen Space Outline：添加后，可在摄像机 Volume 中使用屏幕空间轮廓效果。
+
+ASP Mesh Outline：添加后，可使用基于网格的轮廓效果。
 
 
+我们具体看看吧 
 
 3 
 
