@@ -1,7 +1,54 @@
 # 1 什么是asp
   AnimeShadingPlus
 
+
+# 2 ReadMe
+````
+https://github.com/EricHu33/AnimeShadingPlus-Anime-Toon-Shader/blob/main/README.md
+
+About Anime Shading Plus
+
+Anime Shading Plus (+), or ASP for short, is a Unity plugin specially designed for rendering anime-style characters. 
+
+It helps game developers render 3D characters in the Unity engine with a style close to traditional cel-shading or even more stylized anime character.
+帮助游戏开发者 将3d角色 渲染成 近似 传统的赛璐珞风格 或者更加的风格化
+
+This repo serve as a backup for the user manual and also I use github project board as feature roadmap, you can check the roadmap and see what features I'm working on or plan to implement.
+
+feature roadmap  功能路线图
+你可以检查路线图 了解我目前正在开发，或者准备开发的功能
+
+
+Why Anime Shading Plus
+Toon shaders are one of the most widely used shader types in Unity, and there are countless discussion and articles about toon shader on the Internet. However, over the years, I feel that there is no plugin on the Unity Asset Store or Github that meets all of the following conditions at the same time:
+
+动画shader是unity中 最被广泛使用的shader
+无数的讨论和文章
+但是 在unity asset store 里 没有一个插件可以 meets 入选的所有条件：
+
+
+Shader dedicated to rendering JRPG, anime-style characters
+
+ShadowMap specially drawn for cel-shaded characters to prevent ugly self shadowing.
+
+Good inner and outer outline effects (Screen Space Outline and Mesh-based Outline for characters)
+
+Post-processing effects for JRPG, anime-style characters (e.g. Tonemapping)
+
+Special handling of multiple light sources and ambient lighting (indirect light sources) for cel-shaded characters
+
+Option to mix standard PBR and toon shading.
+
+Additional tools to improve workflow such as face shadow map baking tool and smoothed normal baking tool for mesh-based outline.
+
+However, I believe that each of these feature is indispensable for achieving high-quality JRPG-like, anime-style character rendering. Therefore, I decided to integrate the above functions into a single plugin on the URP pipeline of Unity.
+
+This plugin has the stability/performance/completeness to be a production-ready product for PC platforms. At the same time, it can also be used as a based shader to extend upon, for projects that require anime style characters.
+````
+
 [AnimeShadingPlus-Anime-Toon-Shader](https://github.com/EricHu33/AnimeShadingPlus-Anime-Toon-Shader)
+
+
 
 # 2 Installation Instructions and Prerequisites
 
