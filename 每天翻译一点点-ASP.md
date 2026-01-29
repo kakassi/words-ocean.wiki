@@ -90,6 +90,24 @@ At the same time, it can also be used as a based shader to extend upon, for proj
 
 [AnimeShadingPlus-Anime-Toon-Shader](https://github.com/EricHu33/AnimeShadingPlus-Anime-Toon-Shader)
 
+需要额外补充的概念 
+
+1 什么叫自阴影 self shadowing.
+
+1️⃣ 正常阴影 vs 自阴影
+
+先区分两个概念：
+
+投射阴影（Cast Shadow）
+👉 角色把影子投到地面、墙上
+✔️ 一般没问题
+
+自阴影（Self Shadow）
+👉 角色自己的 ShadowMap 作用在自己身上
+ 
+````
+
+
 
 
 # 2 Installation Instructions and Prerequisites
