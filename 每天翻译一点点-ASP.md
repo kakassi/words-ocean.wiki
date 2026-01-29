@@ -13,37 +13,79 @@ Anime Shading Plus (+), or ASP for short, is a Unity plugin specially designed f
 It helps game developers render 3D characters in the Unity engine with a style close to traditional cel-shading or even more stylized anime character.
 帮助游戏开发者 将3d角色 渲染成 近似 传统的赛璐珞风格 或者更加的风格化
 
-This repo serve as a backup for the user manual and also I use github project board as feature roadmap, you can check the roadmap and see what features I'm working on or plan to implement.
+This repo serve as a backup for the user manual and also I use github project board as feature roadmap, 
 
-feature roadmap  功能路线图
+you can check the roadmap and see what features I'm working on or plan to implement.
+
+feature roadmap  
+功能路线图
+
 你可以检查路线图 了解我目前正在开发，或者准备开发的功能
 
 
 Why Anime Shading Plus
-Toon shaders are one of the most widely used shader types in Unity, and there are countless discussion and articles about toon shader on the Internet. However, over the years, I feel that there is no plugin on the Unity Asset Store or Github that meets all of the following conditions at the same time:
+
+Toon shaders are one of the most widely used shader types in Unity, and there are countless discussion and articles about toon shader on the Internet.
+
+However, over the years, I feel that there is no plugin on the Unity Asset Store or Github that meets all of the following conditions at the same time:
 
 动画shader是unity中 最被广泛使用的shader
+
 无数的讨论和文章
+
 但是 在unity asset store 里 没有一个插件可以 meets 入选的所有条件：
 
 
 Shader dedicated to rendering JRPG, anime-style characters
 
+专为 JRPG / 日系动漫风格角色渲染而设计的 Shader
+
+
 ShadowMap specially drawn for cel-shaded characters to prevent ugly self shadowing.
+
+为卡通渲染角色定制绘制的 ShadowMap，用于避免难看的自阴影问题
 
 Good inner and outer outline effects (Screen Space Outline and Mesh-based Outline for characters)
 
+高质量的内描边与外描边效果（包括屏幕空间描边和基于网格的角色描边）
+
 Post-processing effects for JRPG, anime-style characters (e.g. Tonemapping)
+
+面向 JRPG / 动漫风格角色的后处理效果（例如色调映射 / Tonemapping）
 
 Special handling of multiple light sources and ambient lighting (indirect light sources) for cel-shaded characters
 
+对多光源与环境光（间接光）进行特殊处理，以适配卡通渲染角色
+
+
 Option to mix standard PBR and toon shading.
+
+
+支持标准 PBR 与 Toon Shading 的混合渲染
+
 
 Additional tools to improve workflow such as face shadow map baking tool and smoothed normal baking tool for mesh-based outline.
 
-However, I believe that each of these feature is indispensable for achieving high-quality JRPG-like, anime-style character rendering. Therefore, I decided to integrate the above functions into a single plugin on the URP pipeline of Unity.
+提升制作流程的辅助工具，例如用于基于网格描边的面部阴影贴图烘焙工具、平滑法线烘焙工具等
 
-This plugin has the stability/performance/completeness to be a production-ready product for PC platforms. At the same time, it can also be used as a based shader to extend upon, for projects that require anime style characters.
+
+
+However, I believe that each of these feature is indispensable for achieving high-quality JRPG-like, anime-style character rendering. 
+
+Therefore, I decided to integrate the above functions into a single plugin on the URP pipeline of Unity.
+
+然而，我认为：要实现高质量、接近 JRPG 级别的日系动漫角色渲染，上述每一个功能都是不可或缺的。
+
+因此，我决定将这些功能整合到一个基于 Unity URP 渲染管线的插件中
+。
+This plugin has the stability/performance/completeness to be a production-ready product for PC platforms. 
+
+At the same time, it can also be used as a based shader to extend upon, for projects that require anime style characters.
+
+该插件在 PC 平台 上具备稳定性、性能与完整性，足以作为可直接投入生产环境的产品使用。
+
+同时，它也可以作为一个基础 Shader 框架，供需要日系动漫风格角色渲染的项目进行二次扩展与定制。
+
 ````
 
 [AnimeShadingPlus-Anime-Toon-Shader](https://github.com/EricHu33/AnimeShadingPlus-Anime-Toon-Shader)
