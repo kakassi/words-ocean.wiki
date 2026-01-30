@@ -1012,3 +1012,7 @@ GBuffer 里的 G = Geometry（几何）
 
 Geometry Buffer（几何缓冲区）
 
+======================
+
+
+# 3 Setup ASP Character Panel
