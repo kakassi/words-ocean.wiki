@@ -1,6 +1,62 @@
+
+# 0 其他
+
+Character Effect
+
+https://assetstore.unity.com/packages/vfx/shaders/character-effects-shaders-304307?utm_source=chatgpt.com
+
+Ocean and Lake
+
+https://assetstore.unity.com/packages/vfx/shaders/ocean-lake-shaders-urp-303983
+
+
+
+
 # 1 什么是asp
   AnimeShadingPlus
 
+Anime Shading Plus (ASP) is a specialized toon shader for Unity’s Universal Render Pipeline (URP), 
+
+designed to achieve high-quality JRPG and anime-style character rendering. 
+
+Anime Shading Plus（简称 ASP）是一个专门为 Unity 的通用渲染管线（URP）设计的卡通/二次元风格着色器。
+
+
+As of early 2026, the documentation is primarily hosted on [GitHub]
+
+(https://github.com/EricHu33/AnimeShadingPlus-Anime-Toon-Shader) 
+
+and within the asset package itself. 
+
+截至 2026 年初，它的主要文档托管在 GitHub 上。同时，部分说明也直接包含在资源包（Asset）本身。
+
+Key Documentation Sections
+
+[Installation Instructions](https://github.com/EricHu33/AnimeShadingPlus-Anime-Toon-Shader/blob/main/Anime%20Shading%20Plus(%2B)%20User%20Manual%20e9875988ae1e41caa5198370d9cc963d/Installation%20Instructions%20and%20Prerequisites%205f0a72aeff00486d9b204b62c99a8035.md): Covers URP setup, Render Pipeline Asset configuration, and required "Collections" package (version 1.5+).
+
+
+
+[Render Passes](https://github.com/EricHu33/AnimeShadingPlus-Anime-Toon-Shader/blob/main/Anime%20Shading%20Plus(+)%20User%20Manual%20e9875988ae1e41caa5198370d9cc963d/About%20ASP%E2%80%99s%20Render%20Passes%20dc4c24e96e204d8e826296e185fc0c71.md): 
+
+Details how the shader uses material IDs and custom depth maps for post-processing effects like screen-space outlines.
+
+
+
+[Cel Shading Example](https://github.com/EricHu33/AnimeShadingPlus-Anime-Toon-Shader/blob/main/Anime%20Shading%20Plus(+)%20User%20Manual%20e9875988ae1e41caa5198370d9cc963d/Character%20Rendering%20Example%20-%20Cel%20Shading%20ef046dcd65f148d0a02c54fd35937168.md): 
+
+A step-by-step guide for setting up face shadows, screen-space outlines, and tone mapping. 
+
+
+Core Features
+
+Shadow Management: Includes a "Depth Offset Shadow" to handle hair-to-face shadowing and tools for baking face threshold maps.
+
+Outlines: Supports both character-only screen-space outlines (with FXAA) and object-space outlines (Inverted Hull method).
+
+Workflow Tools: Provides a "Smooth Normal Bake" tool to fix hard edges on object-space outlines.
+
+Compatibility: Designed for Unity 2022.3.62+ and later, with backported features like screen-space lens flares. 
+The asset is available for purchase on the [Unity Asset Store](https://assetstore.unity.com/packages/vfx/shaders/anime-shading-plus-281737).
 
 # 2 ReadMe
 ````
