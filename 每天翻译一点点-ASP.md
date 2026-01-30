@@ -40,7 +40,9 @@ Key Documentation Sections
 
 Details how the shader uses material IDs and custom depth maps for post-processing effects like screen-space outlines.
 
+详细说明该着色器如何利用材质 ID（Material ID）和自定义深度贴图（Custom Depth Maps）
 
+来实现诸如屏幕空间描边（Screen-space Outlines）之类的后处理效果。
 
 [Cel Shading Example](https://github.com/EricHu33/AnimeShadingPlus-Anime-Toon-Shader/blob/main/Anime%20Shading%20Plus(+)%20User%20Manual%20e9875988ae1e41caa5198370d9cc963d/Character%20Rendering%20Example%20-%20Cel%20Shading%20ef046dcd65f148d0a02c54fd35937168.md): 
 
@@ -541,3 +543,472 @@ Otherwise, the effect in the shader will be incorrect.
 需要和人脸的方向一致 我们在后面应该可以看到这个设置的意义
 
 `````
+
+
+
+
+
+
+`````
+
+
+About ASP’s Render Passes
+
+https://github.com/EricHu33/AnimeShadingPlus-Anime-Toon-Shader/blob/main/Anime%20Shading%20Plus(+)%20User%20Manual%20e9875988ae1e41caa5198370d9cc963d/About%20ASP%E2%80%99s%20Render%20Passes%20dc4c24e96e204d8e826296e185fc0c71.md#about-asps-render-passes
+
+
+At the end of the 
+
+[Installation Instructions and Prerequisites]
+
+(https://github.com/EricHu33/AnimeShadingPlus-Anime-Toon-Shader/blob/main/Anime%20Shading%20Plus(%2B)%20User%20Manual%20e9875988ae1e41caa5198370d9cc963d/Installation%20Instructions%20and%20Prerequisites%205f0a72aeff00486d9b204b62c99a8035.md), 
+
+在安装和前提得文档中
+
+it is mentioned that :
+
+提到
+
+There are a total of 3 basic renderer features required by ASP. Please be sure to add and enable the following renderer features in the renderer data: ASP Material Pass, ASP ShadowMap, and ASP Depth-Offset Shadow.
+
+有三种基本的  renderer features 被asp require
+
+分别是
+ 
+ASP Material Pass, 
+
+ASP ShadowMap
+
+ASP Depth-Offset Shadow.
+
+----------------
+
+这 3 个 Renderer Feature 分别对应 3 个相互独立的渲染 Pass。本页将详细说明这些 Pass 的用途。
+
+这 3 个 Renderer Feature 分别对应 3 个相互独立的渲染 Pass。本页将详细说明这些 Pass 的用途。
+
+
+These 3 renderer features are 3 independent passes. 
+
+This page will explain the purpose of these passes in detail.
+
+这三种渲染特性  是三个独立的passes
+
+本页 将详细解释这三个passes的 目的
+
+---------------
+
+----------------
+
+Material Pass 
+
+材质 pass
+
+Whenever a material of the character renderer uses ASP/Character or ASP/Eye as its target shader, that renderer will be rendered into the Material Pass. 
+
+The Material Pass’s render result is a RGBA32 texture: 
+
+当角色渲染器（Renderer）所使用的材质，其 Shader 为 ASP/Character 或 ASP/Eye 时，该渲染器就会被绘制进 Material Pass。
+
+Material Pass 的输出结果是一张 RGBA32 格式的纹理：
+
+
+
+
+Channel Data Description 
+
+R 
+
+Material ID 
+
+For all ASP material of the character, the ASP Character Panel will assign an independent per-material ID. 
+
+对于角色身上所有使用 ASP 材质的部分，ASP Character 面板会为 每个材质分配一个独立的 ID
+
+G 
+
+Color Luminance 
+
+The color brightness of the renderer's albedo (including albedo map), which is a grayscale of color from 0 to 1. 
+
+渲染器 Albedo（包含贴图）的颜色亮度值，是一个 0~1 的灰度值
+
+
+B 
+
+Outline Weight 
+
+B channel value of Vertex Color, if set to 0, the outline will be forced to not be displayed. 
+
+顶点色（Vertex Color）的 B 通道；如果该值为 0，则 强制不显示描边
+
+A 
+
+None 
+
+Reserved for self-expansion. 
+预留，用于未来扩展
+
+Material ID is very important. 
+
+For example, screen-space outlines and other post-processing effects (such as tone mapping) rely on material IDs to correctly identify pixels belonging to ASP-rendered characters. 
+
+Material ID 非常重要。
+例如，屏幕空间描边（Screen-space Outline） 和其他后处理效果（如色调映射 Tone Mapping），都依赖 Material ID 来 准确识别哪些像素属于 ASP 渲染的角色。
+
+【emmmmmm 意思是  .... 逐像素了】
+
+This allows for the application of specific effects to those pixels, or optimizations by skipping pixels that don't require those effects. 
+
+这样做可以：
+
+只对角色像素应用特定的后处理效果
+
+或者对不需要这些效果的像素进行跳过，从而提升性能
+
+此外，Material Pass 还会单独写入一张深度图（Depth Map）。
+
+这是必要的，因为诸如 屏幕空间描边 这类基于屏幕空间的 Shader，需要深度信息来判断：
+
+角色前方是否存在使用 非 ASP 材质 的其他物体
+
+In addition, the Material Pass also writes a separate depth map for the renderer. 
+
+This is necessary because screen space shaders, like screen space outline, need depth information to determine if there are other objects (using non-ASP materials) in front of the character. 
+
+
+只有这样，才能正确处理遮挡逻辑（Occlusion）。
+
+这也是为什么 屏幕空间描边无法应用于半透明物体 的原因 ——
+
+半透明物体不会写入深度信息，而这些屏幕空间操作又强依赖深度数据。
+
+
+Only then can they correctly apply the occlusion logic. 
+
+This is also why screen space outline cannot be applied to translucent objects – they simply don't provide the depth data that these operation require. 
+
+===========================================
+
+ASP Shadow Map Pass（ASP 阴影贴图通道）
+
+ASP Shadow Map Pass 
+
+当角色渲染器的材质使用 ASP/Character 或 ASP/Eye Shader 时，这些渲染器所产生的阴影会被写入 ASP Shadow Map。
+
+When a character renderer's material uses the ASP/Character or ASP/Eye Shader, 
+
+the shadows of these renderers will be written into the ASP Shadow Map. 
+
+换句话说：
+
+ASP Shadow Map 是一张“只包含角色阴影”的阴影贴图
+
+不会包含使用其他 Shader 的动态物体或静态物体的阴影
+
+
+In other words, this is a shadow map that only contains characters, 
+
+and does not contain shadows of dynamic or static objects that use other shaders. 
+
+这部分暂时忽略一下 因为我的大脑无法处理了
+
+Untitled The ASP Shadow Map Renderer Feature provides some parameters for users to customize Parameter Name Description Character Shadow Map Resolution The size of the ASP Shadow Map, with three sizes to choose from: 1024x1048, 2048x2048, and 4096x4096 Clip Distance The farthest rendering distance of the ASP Shadow Map Cascade Count The number of cascade of the Cascade Shadow Map, with support for up to 4 cascades. Shaodw Fade Ratio The fade out level of the ASP Shadow Map, if set to 0 there will be no fade out at all, and when the distance from the camera exceeds the clip distance, you will see the shadow being clipped directly, the recommended setting is 0.5~1
+
+
+============
+
+我们根据以上信息总结一下
+
+首先
+
+1️⃣ 为什么要单独搞一个 Material Pass？
+
+一句话总结：
+
+ASP 不信任默认的 Camera Color / Depth，它要“自己标记角色像素”
+
+Material Pass 解决了 3 个核心问题：
+
+这是角色吗？
+→ 用 Material ID 精确标识
+
+这个部位要不要描边？
+→ 用 Vertex Color 的 B 通道控制
+
+角色和场景之间谁在前？
+→ 用单独写出的 Depth Map
+
+👉 这比靠 Layer / RenderQueue / Stencil 都要稳定
+👉 非常适合 复杂 JRPG / 动漫角色（多材质、多部位）
+
+为什么要material id
+2️⃣ Material ID ≠ Object ID（这是很多人会误解的）
+
+ASP 里的 Material ID 是“每个材质”一个 ID：
+
+头发 = 一个 ID
+
+脸 = 一个 ID
+
+衣服 = 一个 ID
+
+这样做的好处是：
+
+不同部位可以 不同描边粗细 / 强度
+
+后处理可以只作用于特定材质
+
+可以做 角色内部的轮廓区分
+
+👉 这是动漫风格里非常重要的一点
+
+3️⃣ 为什么屏幕空间描边一定要深度图？
+
+屏幕空间描边的本质是：
+
+比较“相邻像素的深度差”
+
+如果前方有墙 → 不描边
+
+如果是角色轮廓 → 描边
+
+而 半透明物体不写深度，所以：
+
+你根本不知道“前面有没有东西”
+
+描边就会穿帮
+
+👉 这不是 ASP 的限制，是 屏幕空间算法的物理限制
+
+4️⃣ ASP Shadow Map 是“角色专用阴影”
+
+这是 ASP 非常聪明的一点 👇
+
+普通 URP Shadow Map
+→ 所有物体混在一起
+
+ASP Shadow Map
+→ 只有角色
+
+好处：
+
+角色阴影风格可以独立控制
+
+不会被场景阴影污染
+
+更符合动漫风格（干净、可控）
+
+5️⃣ 为什么要单独调 Clip Distance / Fade？
+
+因为这是 角色阴影：
+
+太远了看不清 → 没必要算
+
+直接裁剪 → 会“啪”一下消失
+
+Fade → 视觉上自然很多
+
+👉 推荐值 0.5~1 是非常合理的经验值
+
+
+三、一句话总结 ASP 这套 Pass 的设计哲学
+
+ASP 并不是“一个 Shader”，而是一整套围绕角色渲染构建的“小型渲染管线”。
+
+Material Pass：角色像素标记 & 数据缓存
+
+Shadow Map Pass：角色专属阴影
+
+后处理：基于 Material ID + Depth 的精准控制
+==========
+
+是不是还看不懂？
+
+我们继续解释一下
+
+URP 默认 Render Pass 流程（角色 ≈ 场景，一锅端）
+
+
+【Camera】
+   ↓
+【Depth Prepass】（可选）
+   - 写 Camera Depth Texture
+   ↓
+【Opaque Pass】
+   - 所有不透明物体
+   - 场景、角色、道具混在一起
+   ↓
+【Shadow Map Pass】
+   - 所有 Cast Shadow 的物体
+   ↓
+【Lighting Pass】
+   - 主光、附加光、阴影采样
+   ↓
+【Skybox】
+   ↓
+【Transparent Pass】
+   - 半透明物体（不写深度）
+   ↓
+【Post Processing】
+   - Bloom / ToneMapping / Outline（如果你自己写）
+   ↓
+【Final Color】
+
+默认 URP 的本质特征
+
+❌ 没有“这是角色”的概念
+
+❌ 没有 per-material 的标记
+
+❌ 后处理只能靠：
+
+Layer
+
+RenderQueue
+
+Stencil（很有限）
+
+👉 URP 是“通用渲染管线”，不是“角色风格管线”
+
+
+二、ASP 插入后的 URP Render Pass 流程（重点来了）
+
+ASP 不是替换 URP，而是 插入 3 个“角色专用 Pass”。
+
+我用 【ASP】 标出来 👇
+
+🧠 ASP + URP 完整流程（文字流程图）
+【Camera】
+   ↓
+【Depth Prepass】（URP 可选）
+   ↓
+【ASP Material Pass】 ⭐
+   - 只渲染 ASP/Character & ASP/Eye
+   - 输出：
+       · Material ID (R)
+       · Albedo Luminance (G)
+       · Outline Weight (B)
+   - 同时写入：
+       · ASP 专用 Depth Texture
+   ↓
+【ASP Shadow Map Pass】 ⭐
+   - 只渲染角色的阴影
+   - 独立分辨率 / Clip / Cascade
+   ↓
+【URP Opaque Pass】
+   - 场景 + 角色正常渲染
+   - 使用 ASP Shader 走 Toon 光照
+   ↓
+【URP Lighting Pass】
+   - 主光 / 附加光
+   - 阴影：
+       · 场景 → URP Shadow Map
+       · 角色 → ASP Shadow Map
+   ↓
+【Skybox】
+   ↓
+【Transparent Pass】
+   - 粒子、特效、半透明
+   - ⚠ 不参与 ASP 描边
+   ↓
+【ASP Screen-Space Effects】 ⭐
+   - Screen Space Outline
+   - Stylized Tone Mapping
+   - 基于：
+       · ASP Material Texture
+       · ASP Depth Texture
+   ↓
+【URP Post Processing】
+   - Bloom / Color Adjust
+   ↓
+【Final Color】
+三、每个 ASP Pass 在“认知上”到底干了啥？
+① ASP Material Pass ——「角色像素登记处」
+
+你可以把它想成：
+
+“先给角色打一张身份证”
+
+这一 Pass 不追求好看，只追求 信息完整：
+
+我是谁？→ Material ID
+
+我亮还是暗？→ Luminance
+
+我要不要描边？→ Vertex Color
+
+我在哪？→ Depth
+
+👉 后处理阶段只需要 查表
+
+
+② ASP Shadow Map Pass ——「角色专用影子世界」
+
+ASP 直接说：
+
+“角色阴影，我不和场景掺着玩。”
+
+所以你得到：
+
+更干净的阴影
+
+更动漫的阴影边缘
+
+可独立调质量 & 距离
+
+③ ASP Screen Space Effects ——「只对角色下手」
+
+这是 ASP 的杀招：
+
+if (materialID == 0)
+    discard; // 不是角色，滚
+
+
+然后：
+
+只给角色描边
+
+只给角色做风格化 Tone
+
+场景完全不受影响
+
+ 
+对比点 | URP 默认 | ASP
+-- | -- | --
+角色识别 | ❌ 没有 | ✅ Material ID
+多材质角色 | ❌ 难 | ✅ 天然支持
+描边控制 | ❌ 全局 | ✅ 材质级
+阴影风格 | ❌ 混在一起 | ✅ 角色独立
+后处理性能 | ❌ 全屏 | ✅ 角色区域
+动漫风格 | 😐 勉强 | 😍 专业
+
+
+所以 asp本质上是因为  它都是最终的后处理？
+不是类似顶点shader 和 片元shader那样？
+
+
+五、为什么说 ASP 是“小型角色渲染管线”？
+
+因为它：
+
+有自己的 GBuffer（Material Pass）
+
+有自己的 Shadow Map
+
+有自己的 Screen Space Effect 输入
+
+却 不破坏 URP 原有流程
+
+👉 这是插件级别很难做到的设计
+
+
+Gbuffer的 G是啥意思
+
+
+GBuffer 里的 G = Geometry（几何）
+
+所以全名是：
+
+Geometry Buffer（几何缓冲区）
+
