@@ -1016,3 +1016,25 @@ Geometry Buffer（几何缓冲区）
 
 
 # 3 Setup ASP Character Panel
+
+## 1. Adding the ASP Character Panel to Current Character's Root GameObject
+
+Aside from the renderer feature, the only component in the ASP plugin that needs to be manually configured is the ASP Character Panel. 
+
+Before you start configuring the shader and material, you must first add the ASPCharacterPanel component to the root game object of the character you want to render. 
+
+This component will automatically pass some per-character information required by the shader(such as MaterialID, facing direction..etc) at edit/runtime. 
+
+Without the component the rendering effect will be incorrect.
+
+At the same time, you can also inspect/setup the character’s shadow/mesh outline/surface parameter through ASP Character Panel’s editor UI. 
+
+Which give the developer some QoL improvement over individually inspect/setup each material/renderer of the character.
+
+Usually, the root game object of a humanoid character in Unity is the the one that has the animator. 
+
+After adding the ASP character panel to the root game object of the character, you should see something similar to the following screenshot:
+
+
+
+
